@@ -1,0 +1,13 @@
+<Solution>
+  <Project Path="../MedVitals.Application/MedVitals.Application.csproj">
+    <BuildDependency Project="../MedVitals.Domain/MedVitals.Domain.csproj" />
+  </Project>
+  <Project Path="../MedVitals.Domain/MedVitals.Domain.csproj" />
+  <Project Path="../MedVitals.Infrastructure/MedVitals.Infrastructure.csproj">
+    <BuildDependency Project="../MedVitals.Application/MedVitals.Application.csproj" />
+  </Project>
+  <Project Path="MedVitals.API.csproj">
+    <BuildDependency Project="../MedVitals.Application/MedVitals.Application.csproj" />
+    <BuildDependency Project="../MedVitals.Infrastructure/MedVitals.Infrastructure.csproj" />
+  </Project>
+</Solution>

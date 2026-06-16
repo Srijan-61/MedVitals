@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="MedVitals.API/MedVitals.API.csproj" />
+  <Project Path="MedVitals.Application/MedVitals.Application.csproj" />
+  <Project Path="MedVitals.Domain/MedVitals.Domain.csproj" />
+  <Project Path="MedVitals.Infrastructure/MedVitals.Infrastructure.csproj" />
+</Solution>
