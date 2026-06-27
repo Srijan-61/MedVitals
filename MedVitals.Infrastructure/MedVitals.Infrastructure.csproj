@@ -17,6 +17,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\MedVitals.Domain\MedVitals.Domain.csproj" />
+    <ProjectReference Include="..\MedVitals.Application\MedVitals.Application.csproj" />
   </ItemGroup>
 
 </Project>

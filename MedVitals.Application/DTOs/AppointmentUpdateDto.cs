@@ -4,7 +4,7 @@ using System.Text;
 
 namespace MedVitals.Application.DTOs
 {
-    internal class DTO
+    internal class AppointmentUpdateDto
     {
     }
 }
