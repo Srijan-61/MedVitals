@@ -1,11 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MedVitals.Domain.Models
 {
+    [Table("App_Appointment")]
     public class Appointment
     {
+        [Key]
         public Guid Id { get; set; }
 
         public DateTime ScheduledAt { get; set; }
@@ -21,7 +23,5 @@ namespace MedVitals.Domain.Models
         public virtual Doctor Doctor { get; set; } = null!;
 
         public virtual Patient Patient { get; set; } = null!;
-
-
     }
 }

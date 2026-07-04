@@ -1,21 +1,23 @@
-﻿
-
 using MedVitals.Application.Interfaces.IRepositories;
 using MedVitals.Domain.Models;
 using MedVitals.Infrastructure.Presistance;
 using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace MedVitals.Infrastructure.Repositories
 {
     public class AppointmentRepository : IAppointmentRepository
-
     {
         private readonly AppDbContext _context;
 
-        public AppointmentRepository (AppDbContext context)
+        public AppointmentRepository(AppDbContext context)
         {
             _context = context;
         }
+
         public async Task CreateAsync(Appointment appointment)
         {
             _context.Appointments.Add(appointment);
@@ -33,10 +35,9 @@ namespace MedVitals.Infrastructure.Repositories
         {
             return await _context.Appointments
                 .Include(a => a.Patient)
-                 .AsNoTracking()
-                 .Where(a => a.DoctorId == doctorId)
-                 .ToListAsync();
-           
+                .AsNoTracking()
+                .Where(a => a.DoctorId == doctorId)
+                .ToListAsync();
         }
 
         public async Task<Appointment?> GetByIdAsync(Guid id)
@@ -46,21 +47,21 @@ namespace MedVitals.Infrastructure.Repositories
                 .Include(a => a.Doctor)
                 .AsNoTracking()
                 .FirstOrDefaultAsync(a => a.Id == id);
-
         }
 
         public async Task<List<Appointment>> GetByPatientIdAsync(Guid patientId)
         {
             return await _context.Appointments
                 .Include(a => a.Patient)
-                .ThenInclude(a => a.Paitent.FirstName)
                 .AsNoTracking()
-                .FirstOrDefaultAsync(a => a.Id == patientId);
+                .Where(a => a.PatientId == patientId)
+                .ToListAsync();
         }
 
-        public Task UpdateAsync(Appointment appointment)
+        public async Task UpdateAsync(Appointment appointment)
         {
-            throw new NotImplementedException();
+            _context.Appointments.Update(appointment);
+            await _context.SaveChangesAsync();
         }
     }
 }
