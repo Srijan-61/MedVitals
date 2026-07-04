@@ -1,10 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+using System;
 
 namespace MedVitals.Application.DTOs
 {
-    internal class AppointmentUpdateDto
+    public class AppointmentUpdateDto
     {
+        public DateTime? ScheduledAt { get; set; }
+        public string? Reason { get; set; }
+        public bool? IsCompleted { get; set; }
     }
 }

@@ -1,11 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Numerics;
 using System.Text;
 
 namespace MedVitals.Application.DTOs
 {
-    public class AppointmentcreateDto
+    public class AppointmentCreateDto
     {
         
 

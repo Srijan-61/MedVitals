@@ -25,6 +25,7 @@ builder.Services.AddScoped<IAppointmentRepository, AppointmentRepository>();
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IVitalService, VitalService>();
+builder.Services.AddScoped<IAppointmentService, AppointmentService>();
 
 // Configure JWT Bearer Authentication
 var jwtSettings = builder.Configuration.GetSection("JwtSettings");

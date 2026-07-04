@@ -18,6 +18,17 @@ namespace MedVitals.Infrastructure.Repositories
             _context = context;
         }
 
+        public async Task<List<Appointment>> GetAllAsync()
+        {
+            return await _context.Appointments
+                .Include(a => a.Patient)
+                    .ThenInclude(p => p.AppUser)
+                .Include(a => a.Doctor)
+                    .ThenInclude(d => d.AppUser)
+                .AsNoTracking()
+                .ToListAsync();
+        }
+
         public async Task CreateAsync(Appointment appointment)
         {
             _context.Appointments.Add(appointment);
@@ -35,6 +46,9 @@ namespace MedVitals.Infrastructure.Repositories
         {
             return await _context.Appointments
                 .Include(a => a.Patient)
+                    .ThenInclude(p => p.AppUser)
+                .Include(a => a.Doctor)
+                    .ThenInclude(d => d.AppUser)
                 .AsNoTracking()
                 .Where(a => a.DoctorId == doctorId)
                 .ToListAsync();
@@ -44,8 +58,9 @@ namespace MedVitals.Infrastructure.Repositories
         {
             return await _context.Appointments
                 .Include(a => a.Patient)
+                    .ThenInclude(p => p.AppUser)
                 .Include(a => a.Doctor)
-                .AsNoTracking()
+                    .ThenInclude(d => d.AppUser)
                 .FirstOrDefaultAsync(a => a.Id == id);
         }
 
@@ -53,6 +68,9 @@ namespace MedVitals.Infrastructure.Repositories
         {
             return await _context.Appointments
                 .Include(a => a.Patient)
+                    .ThenInclude(p => p.AppUser)
+                .Include(a => a.Doctor)
+                    .ThenInclude(d => d.AppUser)
                 .AsNoTracking()
                 .Where(a => a.PatientId == patientId)
                 .ToListAsync();
